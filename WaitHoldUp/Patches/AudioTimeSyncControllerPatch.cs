@@ -6,8 +6,6 @@ namespace WaitHoldUp.Patches;
 [HarmonyPatch]
 internal class AudioTimeSyncControllerPatch
 {
-    private static PauseController? _pauseController;
-    
     [HarmonyPatch(typeof(AudioTimeSyncController), "StartSong")]
     // ReSharper disable once InconsistentNaming
     internal static void Postfix()
@@ -26,11 +24,10 @@ internal class AudioTimeSyncControllerPatch
             return;
         }
         
-        if (_pauseController == null)
+        var pauseController = Object.FindFirstObjectByType<PauseController>();
+        if (pauseController != null)
         {
-            _pauseController = Object.FindObjectOfType<PauseController>();
+            pauseController.Pause();
         }
-
-        _pauseController?.Pause();
     }
 }

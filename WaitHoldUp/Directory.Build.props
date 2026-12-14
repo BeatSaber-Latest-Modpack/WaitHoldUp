@@ -2,11 +2,11 @@
 <!-- This file contains project properties used by the build. -->
 <Project>
 
-  <PropertyGroup Condition="$(Configuration) == 'Release-1.29.1' Or $(Configuration) == 'Debug-1.29.1'">
-    <GameVersion>1.29.1</GameVersion>
+  <PropertyGroup Condition="$(Configuration) == 'Release-1.46.0' Or $(Configuration) == 'Debug-1.46.0'">
+    <GameVersion>1.46.0</GameVersion>
 
-    <BSIPAVersion>4.2.2</BSIPAVersion>
-    <SiraUtilVersion>3.1.2</SiraUtilVersion>
+    <BSIPAVersion>4.3.0</BSIPAVersion>
+    <SiraUtilVersion>3.5.1</SiraUtilVersion>
   </PropertyGroup>
 
   <!-- Plugin Metadata -->
