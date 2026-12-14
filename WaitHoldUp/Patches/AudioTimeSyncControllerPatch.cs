@@ -30,6 +30,13 @@ internal class AudioTimeSyncControllerPatch
     // ReSharper disable once InconsistentNaming
     internal static void Postfix()
     {
+        // multiplayer also starts the song through AudioTimeSyncController, but it can't be paused
+        if (Object.FindFirstObjectByType<MultiplayerController>() != null)
+        {
+            Plugin.Log.Info("MultiplayerController found, not pausing in multiplayer");
+            return;
+        }
+
         if (Invoke(BeatLeaderIsStartedAsReplay) is true)
         {
             Plugin.Log.Info("BeatLeader replay is running, not pausing");
