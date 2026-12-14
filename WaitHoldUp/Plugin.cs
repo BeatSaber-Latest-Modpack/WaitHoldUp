@@ -19,7 +19,8 @@ internal class Plugin
     {
         Log = ipaLogger;
         zenjector.UseLogger(Log);
-        
+        zenjector.Install(Location.App, container => container.Bind<FpfcState>().AsSingle().NonLazy());
+
         Log.Info("Plugin loaded");
     }
 

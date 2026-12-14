@@ -37,6 +37,12 @@ internal class AudioTimeSyncControllerPatch
             return;
         }
 
+        if (FpfcState.Enabled)
+        {
+            Plugin.Log.Info("FPFC is enabled, not pausing");
+            return;
+        }
+
         if (Invoke(BeatLeaderIsStartedAsReplay) is true)
         {
             Plugin.Log.Info("BeatLeader replay is running, not pausing");
